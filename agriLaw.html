@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLawGenerator | Sécurisation Foncière Bénin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-white shadow-sm border-b-4 border-green-600">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-gavel text-green-700 text-2xl"></i>
+                <span class="text-2xl font-bold text-gray-900">AgriLaw<span class="text-green-600">Generator</span></span>
+            </div>
+            <div class="hidden md:block text-sm font-medium text-gray-400 uppercase tracking-widest text-right">
+                Conforme Loi 2013-01 | Bénin
+            </div>
+        </nav>
+    </header>
+
+    <section class="bg-gradient-to-r from-green-700 to-green-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl font-extrabold mb-2 text-white">AgriLawGenerator</h1>
+            <p class="text-lg opacity-90">Génération de baux ruraux sécurisés en quelques clics.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 -mt-10 mb-20">
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden max-w-4xl mx-auto border border-gray-200">
+            <div class="p-8 border-b border-gray-100 flex items-center justify-between bg-white">
+                <h2 class="text-xl font-bold flex items-center text-gray-800"><i class="fas fa-file-signature mr-2 text-green-600"></i> Nouveau Bail à Ferme</h2>
+            </div>
+
+            <form id="bailForm" class="p-8 space-y-6">
+                
+                <div class="space-y-4">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">1. Informations du Bailleur (Propriétaire)</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="nomB" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NOM" required>
+                        <input type="text" id="prenomB" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Prénoms" required>
+                        <select id="resB" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500 bg-white" required>
+                            <option value="" disabled selected>Commune de résidence</option>
+                            <option value="Porto-Novo">Porto-Novo</option>
+                            <option value="Cotonou">Cotonou</option>
+                            <option value="Abomey-Calavi">Abomey-Calavi</option>
+                        </select>
+                        <input type="text" id="npiB" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NPI (Numéro Identification)">
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">2. Informations du Preneur (Agriculteur)</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="nomP" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NOM" required>
+                        <input type="text" id="prenomP" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Prénoms" required>
+                        <select id="resP" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500 bg-white" required>
+                            <option value="" disabled selected>Commune de résidence</option>
+                            <option value="Porto-Novo">Porto-Novo</option>
+                            <option value="Cotonou">Cotonou</option>
+                            <option value="Abomey-Calavi">Abomey-Calavi</option>
+                        </select>
+                        <input type="text" id="activiteP" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Activité (ex: Culture maraîchère)" required>
+                        <input type="text" id="npiP" class="md:col-span-2 w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NPI (Numéro Identification)">
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">3. Localisation & Référence Cadastrale</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <select id="lieu" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500 bg-white" required>
+                            <option value="" disabled selected>Commune de la parcelle</option>
+                            <option value="Porto-Novo">Porto-Novo</option>
+                            <option value="Adjarra">Adjarra</option>
+                            <option value="Dangbo">Dangbo</option>
+                        </select>
+                        <input type="text" id="cadastre" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500 font-mono" placeholder="Référence Cadastrale / Titre">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <input type="number" id="surf" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Surf. (Ha)" step="0.1" required>
+                        <input type="number" id="camp" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Nb Campagnes" required>
+                        <input type="number" id="prix" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Prix/Camp." required>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">4. Informations du Témoin</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="nomT" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NOM du témoin">
+                        <input type="text" id="prenomT" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Prénoms du témoin">
+                        <input type="text" id="resT" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Commune de résidence du témoin">
+                        <input type="text" id="npiT" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500" placeholder="NPI du témoin">
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">5. Mode de Règlement</label>
+                    <select id="paiement" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500 bg-white">
+                        <option value="Espèces">Espèces</option>
+                        <option value="Mobile Money">Mobile Money (Moov/MTN)</option>
+                        <option value="Virement">Virement bancaire</option>
+                    </select>
+                </div>
+
+                <div class="pt-4">
+                    <label class="text-xs font-bold text-gray-400 uppercase italic">6. Clauses Particulières (Article 7)</label>
+                    <textarea id="clauses" class="w-full p-3 border rounded-lg text-sm mt-2 h-24 focus:ring-2 focus:ring-green-500" placeholder="Insérez ici vos clauses spécifiques (Art. 166 CFD)."></textarea>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-[10px] leading-relaxed text-gray-500">
+                    <p><i class="fas fa-balance-scale mr-1 text-green-600"></i> <strong>Rappel :</strong> Art. 161 CFD (Forme écrite), Art. 164 CFD (Loyer libre), Art. 1713 C.civ (Bail), Art. 1728 C.civ (Paiement), Art. 1736 C.civ (Durée 9 ans).</p>
+                </div>
+
+                <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-5 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center justify-center uppercase tracking-widest">
+                    <i class="fas fa-file-pdf mr-2"></i> Générer le contrat sécurisé
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12 mt-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div>
+                <h3 class="text-lg font-bold mb-4 border-b border-green-600 pb-2">Qui sommes-nous ?</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    AgriLawGenerator est une initiative née de la fusion entre expertise juridique et innovation numérique. Notre mission est de sécuriser le foncier rural au Bénin.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4 border-b border-green-600 pb-2">Contact</h3>
+                <ul class="text-gray-400 text-sm space-y-2">
+                    <li><i class="fas fa-map-marker-alt text-green-500 mr-2"></i> Porto-Novo, Bénin</li>
+                    <li><i class="fas fa-envelope text-green-500 mr-2"></i> contact@agrilaw.bj</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4 border-b border-green-600 pb-2">Cadre Légal</h3>
+                <p class="text-gray-400 text-xs italic">
+                    Conforme à la Loi n° 2013-01 portant Code Foncier et Domanial en République du Bénin.
+                </p>
+            </div>
+        </div>
+        <div class="text-center mt-10 pt-6 border-t border-gray-800 text-gray-500 text-xs">
+            &copy; 2026 AgriLawGenerator - Projet Porto-Novo
+        </div>
+    </footer>
+
+    <script>
+        const { jsPDF } = window.jspdf;
+        document.getElementById('bailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const v = {
+                nomB: document.getElementById('nomB').value.toUpperCase(),
+                preB: document.getElementById('prenomB').value,
+                resB: document.getElementById('resB').value,
+                npiB: document.getElementById('npiB').value || "N/A",
+                nomP: document.getElementById('nomP').value.toUpperCase(),
+                preP: document.getElementById('prenomP').value,
+                resP: document.getElementById('resP').value,
+                actP: document.getElementById('activiteP').value,
+                npiP: document.getElementById('npiP').value || "N/A",
+                lieu: document.getElementById('lieu').value,
+                cad: document.getElementById('cadastre').value || "Non immatriculé",
+                surf: document.getElementById('surf').value,
+                camp: document.getElementById('camp').value,
+                prix: document.getElementById('prix').value,
+                // Données Témoin
+                nomT: document.getElementById('nomT').value.toUpperCase() || "",
+                preT: document.getElementById('prenomT').value || "",
+                resT: document.getElementById('resT').value || "N/A",
+                npiT: document.getElementById('npiT').value || "N/A",
+                paiement: document.getElementById('paiement').value,
+                clauses: document.getElementById('clauses').value,
+                date: new Date().toLocaleDateString('fr-FR')
+            };
+
+            const doc = new jsPDF();
+            doc.setFont("helvetica", "bold");
+            doc.text("CONTRAT DE BAIL À FERME", 105, 20, { align: "center" });
+            doc.setFontSize(8); doc.setFont("helvetica", "italic");
+            doc.text("Conforme au Code Foncier et Domanial du Bénin", 105, 26, { align: "center" });
+
+            doc.setFontSize(10); doc.setFont("helvetica", "bold");
+            doc.text("I. IDENTITÉ DES PARTIES", 20, 40);
+            doc.setFont("helvetica", "normal");
+            doc.text(`BAILLEUR : M. ${v.nomB} ${v.preB}, résidant à ${v.resB} (NPI: ${v.npiB})`, 20, 48);
+            doc.text(`PRENEUR : M. ${v.nomP} ${v.preP}, résidant à ${v.resP} (NPI: ${v.npiP})`, 20, 54);
+            
+            let yPos = 60;
+            if(v.nomT) {
+                doc.text(`TÉMOIN : M. ${v.nomT} ${v.preT}, résidant à ${v.resT} (NPI: ${v.npiT})`, 20, 60);
+                yPos = 66;
+            }
+            doc.text(`ACTIVITÉ DU PRENEUR : ${v.actP}`, 20, yPos);
+
+            doc.setFont("helvetica", "bold");
+            doc.text("II. OBJET ET RÉFÉRENCE (Art. 161 CFD)", 20, yPos + 14);
+            doc.setFont("helvetica", "normal");
+            const objet = `Bail d'une parcelle de ${v.surf} Ha située à ${v.lieu}. Réf Cadastrale : ${v.cad}`;
+            doc.text(doc.splitTextToSize(objet, 170), 20, yPos + 22);
+
+            doc.setFont("helvetica", "bold");
+            doc.text("III. CONDITIONS ET PRIX", 20, yPos + 36);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Durée : ${v.camp} campagnes. Loyer : ${v.prix} FCFA / campagne.`, 20, yPos + 44);
+            doc.text(`Mode de paiement : ${v.paiement}.`, 20, yPos + 50);
+
+            if(v.clauses) {
+                doc.setFont("helvetica", "bold");
+                doc.text("IV. CLAUSES PARTICULIÈRES (Art. 7)", 20, yPos + 64);
+                doc.setFont("helvetica", "normal");
+                doc.text(doc.splitTextToSize(v.clauses, 170), 20, yPos + 72);
+            }
+
+            doc.text(`Fait à ${v.lieu}, le ${v.date}`, 20, 180);
+            doc.text("Signature du Bailleur", 20, 200);
+            if(v.nomT) doc.text("Signature du Témoin", 80, 200);
+            doc.text("Signature du Preneur", 140, 200);
+            doc.save(`Contrat_${v.nomP}.pdf`);
+        });
+    </script>
+</body>
+</html>
